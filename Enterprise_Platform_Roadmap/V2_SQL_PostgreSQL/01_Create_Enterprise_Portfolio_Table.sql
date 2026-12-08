@@ -16,9 +16,6 @@ CREATE TABLE stress_testing.enterprise_portfolio_200k
     region                VARCHAR(20)    NOT NULL,
     delinquency_bucket    VARCHAR(20)    NOT NULL,
 
-    record_id              INTEGER        NOT NULL UNIQUE,
-    product_random         SMALLINT       NOT NULL,
-    region_random          SMALLINT       NOT NULL,
     credit_score           SMALLINT       NOT NULL,
 
     annual_income          NUMERIC(14,2)  NOT NULL,
@@ -28,7 +25,7 @@ CREATE TABLE stress_testing.enterprise_portfolio_200k
     ltv                    NUMERIC(5,2)   NOT NULL,
     dti                    NUMERIC(5,2)   NOT NULL,
     years_on_book          SMALLINT       NOT NULL,
-    random_dpd             SMALLINT       NOT NULL,
+  
 
     gdp_growth_rate        NUMERIC(5,2)   NOT NULL,
     unemployment_rate      NUMERIC(5,2)   NOT NULL,
@@ -43,11 +40,6 @@ CREATE TABLE stress_testing.enterprise_portfolio_200k
     CONSTRAINT chk_portfolio_type
         CHECK (portfolio_type IN ('RETAIL', 'WHOLESALE')),
 
-    CONSTRAINT chk_product_random
-        CHECK (product_random BETWEEN 1 AND 4),
-
-    CONSTRAINT chk_region_random
-        CHECK (region_random BETWEEN 1 AND 5),
 
     CONSTRAINT chk_credit_score
         CHECK (credit_score BETWEEN 300 AND 849),
@@ -73,8 +65,6 @@ CREATE TABLE stress_testing.enterprise_portfolio_200k
     CONSTRAINT chk_years_on_book
         CHECK (years_on_book BETWEEN 1 AND 20),
 
-    CONSTRAINT chk_random_dpd
-        CHECK (random_dpd BETWEEN 1 AND 4),
 
     CONSTRAINT chk_pd
         CHECK (pd BETWEEN 0 AND 0.20),
