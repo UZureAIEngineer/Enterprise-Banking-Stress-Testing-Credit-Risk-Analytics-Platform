@@ -76,6 +76,13 @@ $ModuleTechnicalName = "01_Create_Enterprise_Portfolio_Table"
 $VerificationSqlFileName =
     "01_Verify_Enterprise_Portfolio_Table.sql"
 
+# =====================================================================
+# STANDARD V2 POSTGRESQL DIRECTORY ARCHITECTURE
+# =====================================================================
+
+# Current runner location:
+# V2_SQL_PostgreSQL\Scripts
+
 $ScriptRoot = $PSScriptRoot
 
 if ([string]::IsNullOrWhiteSpace($ScriptRoot))
@@ -83,21 +90,31 @@ if ([string]::IsNullOrWhiteSpace($ScriptRoot))
     $ScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 }
 
-$VerificationSqlPath =
-    Join-Path $ScriptRoot $VerificationSqlFileName
+# Resolve parent V2 directory
+
+$V2Root = Split-Path -Parent $ScriptRoot
+
+# Resolve standard V2 folders
+
+$QueriesDirectory =
+    Join-Path $V2Root "Queries"
 
 $LogsDirectory =
-    Join-Path $ScriptRoot "Logs"
+    Join-Path $V2Root "Logs"
 
 $ResultsDirectory =
-    Join-Path $ScriptRoot "Results"
+    Join-Path $V2Root "Results"
 
 $ScreenshotsDirectory =
-    Join-Path $ScriptRoot "Screenshots"
+    Join-Path $V2Root "Screenshots"
 
 $TemporaryDirectory =
-    Join-Path $ScriptRoot "Temp"
+    Join-Path $V2Root "Temp"
 
+# Module 01 verification SQL
+
+$VerificationSqlPath =
+    Join-Path $QueriesDirectory $VerificationSqlFileName
 $RunTimestamp =
     Get-Date -Format "yyyyMMdd_HHmmss"
 
