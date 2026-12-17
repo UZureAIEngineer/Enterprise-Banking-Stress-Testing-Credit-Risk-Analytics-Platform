@@ -1,16 +1,19 @@
 # V2_SQL_PostgreSQL | Enterprise Banking Stress Testing & Credit Risk Analytics Platform
 
-**Track:** V2 SQL / PostgreSQL  
-**Domain:** Banking, credit risk and stress testing  
-**Data:** Synthetic retail and wholesale loan portfolio (200,000 rows)  
-**Status:** Modules 01 and 02 verified; Module 03 data-quality validation is the next work item.  
-**Evidence snapshot:** 17 December 2026
 
 ## Purpose and scope
 
 V2 demonstrates how an existing *synthetic* enterprise credit portfolio can be represented, loaded and verified in PostgreSQL, providing a foundation for subsequent credit-risk and stress-testing analytics. It reuses the portfolio file shared across the project's SAS/Python work; **V2 does not itself generate the underlying portfolio**.
 
 This is a **self-directed portfolio implementation**, not a production banking system or client delivery. The current completed scope is database structure and portfolio-load verification, **not** completed stress-scenario modelling, regulatory approval or full source-to-target row-level reconciliation.
+
+
+**Track:** V2 SQL / PostgreSQL  
+**Domain:** Banking, credit risk and stress testing  
+**Data:** Synthetic retail and wholesale loan portfolio (200,000 rows)  
+**Status:** Modules 01 and 02 verified; Module 03 data-quality validation is the next work item.  
+**Evidence snapshot:** 17 December 2026
+
 
 ## Confirmed database design
 
@@ -24,7 +27,29 @@ This is a **self-directed portfolio implementation**, not a production banking s
 | Expected portfolio | 200,000 rows: 100,000 RETAIL and 100,000 WHOLESALE |
 | Verification method | Read-only SQL assertions called via `psql` and a PowerShell evidence runner |
 
-The **actual** CSV/target mapping uses these 20 fields, in the CSV order: `customer_id`, `loan_id`, `portfolio_type`, `product_type`, `region`, `credit_score`, `annual_income`, `loan_amount`, `outstanding_balance`, `ltv`, `dti`, `years_on_book`, `delinquency_bucket`, `gdp_growth_rate`, `unemployment_rate`, `interest_rate`, `pd`, `lgd`, `ead`, `observed_default`.
+The **actual** CSV/target mapping uses these 20 fields, in the CSV order: 
+
+`customer_id`,
+`loan_id`, 
+`portfolio_type`, 
+`product_type`, 
+`region`, 
+`credit_score`,
+`annual_income`, 
+`loan_amount`,
+`outstanding_balance`, 
+`ltv`,
+`dti`,
+`years_on_book`, 
+`delinquency_bucket`,
+`gdp_growth_rate`,
+`unemployment_rate`, 
+`interest_rate`,
+`pd`, 
+`lgd`, 
+`ead`, 
+`observed_default`.
+
 
 > **Script maintenance note:** The header and acceptance commentary in `02_Load_Enterprise_Portfolio_200K.sql` contain legacy references to 24 source columns, 20/24 target columns, and `record_id`. These are inconsistent with the confirmed 20-column CSV and table. The live `\copy` column list matches the actual 20-field CSV. Correct the outdated *documentation and nonexecuting checks* in the original load script before using it as a maintained full-refresh utility; do not infer the existence of `record_id` from its old comments.
 
