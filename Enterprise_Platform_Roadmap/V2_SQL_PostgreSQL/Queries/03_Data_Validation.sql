@@ -475,39 +475,50 @@ SELECT
 FROM stress_testing.enterprise_portfolio_200k;
 
 
-/*********************************************************************
- STEP 17 - FINAL VALIDATION SUMMARY
+/*
+============================================================
+STEP 17 - COMPREHENSIVE DATA QUALITY ACCEPTANCE
+PURPOSE:
+    Enforce mandatory data-quality rules for the existing
+    200,000-record synthetic banking portfolio.
 
- PURPOSE:
-     Produce a compact PASS / FAIL result for the critical checks.
+EXPECTED:
+    All invalid counts = 0
+    Total records = 200000
+    Retail records = 100000
+    Wholesale records = 100000
 
- EXPECTED:
-     validation_status = PASS
-*********************************************************************/
+BEHAVIOUR:
+    PASS -> Validation completes successfully.
+    FAIL -> PostgreSQL raises an exception.
+    The target table is not modified.
+============================================================
+*/
 
-SELECT
-    CASE
+DO $module03$
+DECLARE
+    v RECORD;
+    v_failed_checks TEXT := '';
+BEGIN
 
-        WHEN COUNT(*) <> 200000
-            THEN 'FAIL'
+    SELECT
+        COUNT(*) AS total_records,
 
-        WHEN COUNT(*) FILTER (
+        COUNT(*) FILTER (
             WHERE portfolio_type = 'RETAIL'
-        ) <> 100000
-            THEN 'FAIL'
+        ) AS retail_records,
 
-        WHEN COUNT(*) FILTER (
+        COUNT(*) FILTER (
             WHERE portfolio_type = 'WHOLESALE'
-        ) <> 100000
-            THEN 'FAIL'
+        ) AS wholesale_records,
 
-        WHEN COUNT(*) <> COUNT(DISTINCT customer_id)
-            THEN 'FAIL'
+        COUNT(*) - COUNT(DISTINCT customer_id)
+            AS duplicate_customer_ids,
 
-        WHEN COUNT(*) <> COUNT(DISTINCT loan_id)
-            THEN 'FAIL'
+        COUNT(*) - COUNT(DISTINCT loan_id)
+            AS duplicate_loan_ids,
 
-        WHEN COUNT(*) FILTER (
+        COUNT(*) FILTER (
             WHERE customer_id IS NULL
                OR loan_id IS NULL
                OR portfolio_type IS NULL
@@ -520,21 +531,113 @@ SELECT
                OR lgd IS NULL
                OR ead IS NULL
                OR observed_default IS NULL
-        ) > 0
-            THEN 'FAIL'
+        ) AS critical_null_records,
 
-        WHEN COUNT(*) FILTER (
-            WHERE ead <> outstanding_balance
-        ) > 0
-            THEN 'FAIL'
+        COUNT(*) FILTER (
+            WHERE credit_score NOT BETWEEN 300 AND 849
+        ) AS invalid_credit_scores,
 
-        ELSE 'PASS'
+        COUNT(*) FILTER (
+            WHERE annual_income IS NULL
+               OR annual_income < 0
+               OR loan_amount <= 0
+               OR outstanding_balance < 0
+               OR outstanding_balance > loan_amount
+               OR ead < 0
+        ) AS invalid_financial_records,
 
-    END AS validation_status,
+        COUNT(*) FILTER (
+            WHERE ltv IS NULL
+               OR ltv NOT BETWEEN 40 AND 100
+               OR dti IS NULL
+               OR dti NOT BETWEEN 5 AND 60
+               OR years_on_book IS NULL
+               OR years_on_book NOT BETWEEN 1 AND 20
+        ) AS invalid_ltv_dti_records,
 
+        COUNT(*) FILTER (
+            WHERE gdp_growth_rate IS NULL
+               OR gdp_growth_rate NOT BETWEEN -2 AND 6
+               OR unemployment_rate IS NULL
+               OR unemployment_rate NOT BETWEEN 2 AND 10
+               OR interest_rate IS NULL
+               OR interest_rate NOT BETWEEN 4 AND 12
+        ) AS invalid_macro_records,
+
+        COUNT(*) FILTER (
+            WHERE pd NOT BETWEEN 0 AND 0.20
+               OR lgd NOT BETWEEN 0 AND 0.70
+        ) AS invalid_pd_lgd_records,
+
+        COUNT(*) FILTER (
+            WHERE ead IS DISTINCT FROM outstanding_balance
+        ) AS ead_balance_mismatches
+
+    INTO v
+    FROM stress_testing.enterprise_portfolio_200k;
+
+    IF v.total_records <> 200000 THEN
+        v_failed_checks := v_failed_checks || 'TOTAL_RECORDS; ';
+    END IF;
+
+    IF v.retail_records <> 100000
+       OR v.wholesale_records <> 100000 THEN
+        v_failed_checks := v_failed_checks || 'PORTFOLIO_SPLIT; ';
+    END IF;
+
+    IF v.duplicate_customer_ids > 0 THEN
+        v_failed_checks := v_failed_checks || 'CUSTOMER_ID_DUPLICATES; ';
+    END IF;
+
+    IF v.duplicate_loan_ids > 0 THEN
+        v_failed_checks := v_failed_checks || 'LOAN_ID_DUPLICATES; ';
+    END IF;
+
+    IF v.critical_null_records > 0 THEN
+        v_failed_checks := v_failed_checks || 'CRITICAL_NULLS; ';
+    END IF;
+
+    IF v.invalid_credit_scores > 0 THEN
+        v_failed_checks := v_failed_checks || 'CREDIT_SCORE_RANGE; ';
+    END IF;
+
+    IF v.invalid_financial_records > 0 THEN
+        v_failed_checks := v_failed_checks || 'FINANCIAL_VALUES; ';
+    END IF;
+
+    IF v.invalid_ltv_dti_records > 0 THEN
+        v_failed_checks := v_failed_checks || 'LTV_DTI_YEARS; ';
+    END IF;
+
+    IF v.invalid_macro_records > 0 THEN
+        v_failed_checks := v_failed_checks || 'MACRO_RANGES; ';
+    END IF;
+
+    IF v.invalid_pd_lgd_records > 0 THEN
+        v_failed_checks := v_failed_checks || 'PD_LGD_RANGES; ';
+    END IF;
+
+    IF v.ead_balance_mismatches > 0 THEN
+        v_failed_checks := v_failed_checks || 'EAD_RECONCILIATION; ';
+    END IF;
+
+    IF v_failed_checks <> '' THEN
+        RAISE EXCEPTION
+            'MODULE 03 VALIDATION FAILED: %',
+            v_failed_checks;
+    END IF;
+
+    RAISE NOTICE
+        'MODULE 03 ACCEPTANCE: PASS (% records)',
+        v.total_records;
+
+END;
+$module03$;
+
+SELECT
+    'PASS' AS validation_status,
     COUNT(*) AS validated_records,
     clock_timestamp() AS validation_end_time
-
 FROM stress_testing.enterprise_portfolio_200k;
 
 
