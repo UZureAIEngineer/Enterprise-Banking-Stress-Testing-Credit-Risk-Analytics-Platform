@@ -48,7 +48,7 @@ The following sections summarize the completed verification work for Modules 01-
 - Existing indexes.
 - Current row count for context; Module 02 owns formal load reconciliation.
 
-**Confirmed result:** ** Module 01 SQL, PDF and overall execution statuses were PASS. The table structure was verified non-destructively. The target has 20 columns; no table recreation or data reload was required for verification.
+**Confirmed result:** **Module 01** SQL, PDF and overall execution statuses were PASS. The table structure was verified non-destructively. The target has 20 columns; no table recreation or data reload was required for verification.
 
 **Execution evidence:**
 - PowerShell runner: [`01_Run_Module01_Verification.ps1`](Scripts/01_Run_Module01_Verification.ps1)
@@ -79,7 +79,7 @@ The following sections summarize the completed verification work for Modules 01-
 | Null loan IDs | 0 | 0 | PASS |
 | Target table columns | 20 | 20 | PASS |
 
-**Confirmed execution:** on ** 17 December 2026. SQL PASS, PDF PASS and Overall PASS. Automated execution duration: **10.696 seconds**. Explicit SQL acceptance assertions completed successfully.
+**Confirmed execution:** on **17 December 2026**. SQL PASS, PDF PASS and Overall PASS. Automated execution duration: **10.696 seconds**. Explicit SQL acceptance assertions completed successfully.
 
 **Execution evidence:**
 - PowerShell runner: [`02_Run_Module02_Verification.ps1`](Scripts/02_Run_Module02_Verification.ps1)
