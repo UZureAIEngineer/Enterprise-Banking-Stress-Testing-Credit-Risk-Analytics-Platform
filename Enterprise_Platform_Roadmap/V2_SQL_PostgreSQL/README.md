@@ -2,8 +2,8 @@
 
 **Domain:** Banking / Credit Risk / Stress Testing  
 **Data:** Synthetic 200,000-record retail and wholesale loan portfolio  
-**Status:** Module 01 and Module 02 verified and published; Module 03 data-quality validation is pending.  
-**Evidence verified:** 17 December 2026
+**Status:** Modules 01, 02 and 03 completed, verified and published on GitHub.  
+**Evidence verified:** 18 December 2026
 
 ## Purpose
 This independent portfolio demonstrates the PostgreSQL foundation for an enterprise credit-risk/stress-testing workflow. An existing synthetic dataset from the wider SAS/Python portfolio is used. This track does **not** generate new records, and the work is **not** a production banking implementation.
@@ -23,7 +23,7 @@ The data dimensions include customer/loan identifiers, segment, product, region,
 | --- | --- | --- | --- | --- |
 | 01 - Enterprise portfolio table | `Queries/01_Create_Enterprise_Portfolio_Table.sql` | `Queries/01_Verify_Enterprise_Portfolio_Table.sql` | Logs, PDFs, `Screenshots/Module01_Evidence_Summary.png` | **PASS** |
 | 02 - Existing 200K portfolio load | `Queries/02_Load_Enterprise_Portfolio_200K.sql` | `Queries/02_Verify_Enterprise_Portfolio_Load.sql` | Logs, PDFs and two Module 02 screenshots | **PASS** |
-| 03 - Data validation | `Queries/03_Data_Validation.sql` exists | Execution not yet independently verified | Pending | **Pending** |
+| 03 - Enterprise Portfolio Data Validation | `Queries/03_Data_Validation.sql` | Comprehensive data-quality validation with explicit PostgreSQL acceptance assertions | Timestamped execution log, Results PDF and PowerShell automation | **PASS** |
 
 > **Safety:** The Module 02 *load* SQL uses `TRUNCATE` as part of its full-refresh design. Do **not** run it to check data. Run the separate read-only verification SQL instead. Older commentary in the load script mentions 24 columns and `record_id`; these references require maintenance. The confirmed data file and `\copy` mapping have 20 columns.
 
