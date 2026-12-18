@@ -1,24 +1,33 @@
-# Scripts | V2 PostgreSQL evidence automation
+# Scripts | V2 PostgreSQL Verification Automation
 
-## Tracked PowerShell runners
-- `01_Run_Module01_Verification.ps1`: Executes Module 01 read-only SQL verification; creates raw logs and result PDFs.
-- `02_Run_Module02_Verification.ps1`: Executes Module 02 portfolio acceptance assertions and creates the same standardized evidence files.
+This folder holds the PowerShell runners that execute read-only PostgreSQL verification and generate standardized logs and PDF reports.
 
-Both scripts run from the V2 `Scripts/` directory but resolve sibling folders under the **V2 root** (Queries, Logs, Results, Screenshots and Temp). They detect the PostgreSQL client and capture start/end time, duration, SQL exit code, and PDF status.
+## Verified runners
 
-## Usage
-Open a PowerShell terminal in `V2_SQL_PostgreSQL`:
+| Script | Purpose | Status |
+| --- | --- | --- |
+| [`01_Run_Module01_Verification.ps1`](01_Run_Module01_Verification.ps1) | Module 01 structural verification and evidence | PASS |
+| [`02_Run_Module02_Verification.ps1`](02_Run_Module02_Verification.ps1) | Module 02 portfolio-load verification and evidence | PASS |
+| [`03_Run_Module03_Verification.ps1`](03_Run_Module03_Verification.ps1) | Module 03 data-quality verification and evidence | PASS, 18 Dec 2026 |
+
+## Standard execution controls
+
+- Resolves the V2 `Queries`, `Logs`, `Results` and temporary evidence locations.
+- Locates PostgreSQL `psql.exe` and invokes the configured verification SQL.
+- Captures start/end time, duration, output, exit code and PASS/FAIL status.
+- Generates timestamped execution logs and Results PDFs.
+- Preserves PostgreSQL informational `NOTICE` messages without treating them as automatic failure; nonzero native exit codes still cause failure.
+
+## Run a completed module
+
+From the `V2_SQL_PostgreSQL` PowerShell terminal:
 
 ```powershell
-.\Scripts\01_Run_Module01_Verification.ps1
-.\Scripts\02_Run_Module02_Verification.ps1
+.\Scripts\03_Run_Module03_Verification.ps1
 ```
 
-Enter database credentials only into the authorized authentication prompt; never save secrets in scripts or Git.
+**Verified Module 03 execution:** SQL PASS, PDF PASS, Overall PASS; duration **10.092 seconds**, 18 December 2026.
 
-## Reporting and known editor warning
-- The `NOTICE` issued by Module 02's SQL is informational; it must not be confused with a nonzero `psql` exit code. The runner's native process handling accounts for this.
-- VS Code's PSScriptAnalyzer may warn that `$PsqlOutputLines` was assigned but not referenced. The successful runner was not changed just to silence that non-blocking warning.
-- The copied Module 01 Git/broken backup scripts are **local recovery copies**, not part of the published runner inventory.
+**Security and housekeeping:** Do not store database passwords in runners or GitHub. Local broken/backup Module 01 runners are not part of the published verified inventory. An unused-variable editor warning for `$PsqlOutputLines` does not invalidate the successful recorded execution.
 
 [Back to V2 overview](../README.md)
