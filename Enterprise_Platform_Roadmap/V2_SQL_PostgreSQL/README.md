@@ -27,6 +27,15 @@ The data dimensions include customer/loan identifiers, segment, product, region,
 
 > **Safety:** The Module 02 *load* SQL uses `TRUNCATE` as part of its full-refresh design. Do **not** run it to check data. Run the separate read-only verification SQL instead. Older commentary in the load script mentions 24 columns and `record_id`; these references require maintenance. The confirmed data file and `\copy` mapping have 20 columns.
 
+
+## Module Execution and Validation Summary
+
+### Module 01 - Enterprise Portfolio Table Creation
+### Module 02 - Enterprise Portfolio 200K Load Verification
+### Module 03 - Enterprise Portfolio Data Quality Validation
+
+
+
 ## Folder guide
 - [Documentation](Documentation/): Reference documents, recovery guide and command handbook.
 - [Queries](Queries/): SQL DDL, loading script and non-destructive verification scripts.
