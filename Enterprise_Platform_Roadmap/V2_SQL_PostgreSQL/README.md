@@ -26,11 +26,11 @@ The data dimensions include customer/loan identifiers, segment, product, region,
 | 03 - Enterprise Portfolio Data Validation | `Queries/03_Data_Validation.sql` | Comprehensive data-quality validation with explicit PostgreSQL acceptance assertions | Timestamped execution log, Results PDF and PowerShell automation | **PASS** |
 
 
-## Module Execution and Validation Summary
 
 ## Module Execution and Validation Summary
 
 The following sections summarize the completed verification work for Modules 01-03. All results refer to a self-directed project using a synthetic 200,000-record banking portfolio. Each module has separate SQL, PowerShell execution, log and PDF evidence. A PASS reflects the checks actually implemented; it is not a certification of regulatory compliance or complete source-to-target equality.
+
 
 ### Module 01 - Enterprise Portfolio Table Creation
 
@@ -57,6 +57,7 @@ The following sections summarize the completed verification work for Modules 01-
 - Supporting raw logs: [`Logs/`](Logs/)
 
 **Limitation:** Structural verification confirms the inspected schema and database objects, not the accuracy of credit-risk calculations or complete source-file reconciliation.
+
 
 ### Module 02 - Enterprise Portfolio 200K Load Verification
 
@@ -87,6 +88,7 @@ The following sections summarize the completed verification work for Modules 01-
 - Screenshots: [`Module02_Evidence_Summary.png`](Screenshots/Module02_Evidence_Summary.png) and [`Module02_Portfolio_Reconciliation.png`](Screenshots/Module02_Portfolio_Reconciliation.png)
 
 **Safety and limitations:** The original load SQL includes `TRUNCATE` for a controlled full refresh. It must not be executed for routine verification. Its legacy comments refer to 24 columns and `record_id`, whereas the confirmed CSV and `\copy` mapping use 20 columns. The successful verification checks do not prove row-by-row equality with the source CSV.
+
 
 ### Module 03 - Enterprise Portfolio Data Quality Validation
 
