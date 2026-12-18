@@ -25,8 +25,6 @@ The data dimensions include customer/loan identifiers, segment, product, region,
 | 02 - Existing 200K portfolio load | `Queries/02_Load_Enterprise_Portfolio_200K.sql` | `Queries/02_Verify_Enterprise_Portfolio_Load.sql` | Logs, PDFs and two Module 02 screenshots | **PASS** |
 | 03 - Enterprise Portfolio Data Validation | `Queries/03_Data_Validation.sql` | Comprehensive data-quality validation with explicit PostgreSQL acceptance assertions | Timestamped execution log, Results PDF and PowerShell automation | **PASS** |
 
-> **Safety:** The Module 02 *load* SQL uses `TRUNCATE` as part of its full-refresh design. Do **not** run it to check data. Run the separate read-only verification SQL instead. Older commentary in the load script mentions 24 columns and `record_id`; these references require maintenance. The confirmed data file and `\copy` mapping have 20 columns.
-
 
 ## Module Execution and Validation Summary
 
@@ -34,6 +32,22 @@ The data dimensions include customer/loan identifiers, segment, product, region,
 ### Module 02 - Enterprise Portfolio 200K Load Verification
 ### Module 03 - Enterprise Portfolio Data Quality Validation
 
+
+## Important Execution Safety and Known Limitations
+
+> **Safety:** The Module 02 loading script uses `TRUNCATE`
+> as part of its controlled full-refresh process.
+> Do not execute this script for routine validation.
+> Use the separate read-only verification SQL instead.
+>
+> **Known limitation:** The original Module 02 loading script
+> contains outdated references to 24 columns and `record_id`.
+> The confirmed source CSV and PostgreSQL mapping contain
+> 20 columns. These documentation inconsistencies remain
+> pending correction.
+>
+> **Data integrity:** Successful module validation does not
+> establish complete row-by-row source-to-target reconciliation.
 
 
 ## Folder guide
