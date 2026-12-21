@@ -16,7 +16,7 @@ End-to-end Banking Stress Testing Framework for rule-based PD, LGD, EAD and ECL 
 | Wholesale | 100,000 | SME, Large Corporate, Commercial Real Estate |
 | **Total** | **200,000** | Synthetic data generated for portfolio analytics |
 
-> Synthetic data only. No client or confidential data used.
+> Synthetic data only. No client or confidential data used. Currency: USD (synthetic portfolio).
 
 ## Modelling Approach - Current Version
 
@@ -34,33 +34,45 @@ Statistical PD/LGD model development (logistic regression, scorecards, model val
 
 - Generates a realistic Retail + Wholesale credit portfolio
 - Assigns rule-based PD, LGD and EAD at account level
-- Calculates Expected Credit Loss (ECL) by segment
-- Applies Baseline, Adverse and Severely Adverse stress scenarios
-- Produces segment-wise ECL and loss projections for MI reporting
+- Calculates Expected Credit Loss (ECL) at portfolio level
+- Applies Baseline, Adverse and Severe stress scenarios
+- Produces ECL and loss projections for MI reporting
 - Benchmarks SAS vs Python implementation for migration validation
 
 ## Modules Completed
 
 | Module | Topic | Status |
 |---|---|---|
-| 01 | Portfolio Generator - 200K Accounts | Completed |
-| 02 | Credit Risk Analytics | Completed |
-| 03 | PD Assignment - Rule-Based | Completed |
-| 04 | LGD Assignment - Rule-Based | Completed |
-| 05 | EAD Calculation - Rule-Based | Completed |
-| 06 | ECL Calculation | Completed |
-| 07 | IFRS 9 Staging | Completed |
+| 01 | Enterprise Portfolio Generator - 200K Accounts | Completed |
+| 02 | Risk Feature Engineering | Completed |
+| 03 | Risk Segmentation | Completed |
+| 04 | PD Analytics - Rule-Based | Completed |
+| 05 | LGD Analytics - Rule-Based | Completed |
+| 06 | EAD Analytics - Rule-Based | Completed |
+| 07 | ECL Calculation | Completed |
 | 08 | Stress Testing Scenarios | Completed |
-| 09 | Executive Dashboard / MI Reporting | Completed |
+| 09 | Executive Risk Dashboard / MI Reporting | Completed |
 | 10 | SAS vs Python Benchmarking | Completed |
+
+## Module 08 Results - Stress Testing Summary
+
+200,000 accounts. Rule-based PD/LGD overlays applied by scenario. Currency: USD (synthetic portfolio).
+
+| Scenario | Accounts | Total ECL (USD) | Avg ECL (USD) | Uplift vs Baseline |
+|---|---:|---:|---:|---:|
+| Baseline | 200,000 | 18,547,760,503 | 92,739 | - |
+| Adverse | 200,000 | 26,778,329,226 | 133,892 | +44.4% |
+| Severe | 200,000 | 36,724,565,795 | 183,623 | +98.1% |
+
+Python results shown. SAS implementation reconciles within 0.25% across all scenarios, see Module 10 SAS vs Python Benchmarking.
 
 ## Stress Testing Approach
 
-1. **Segmentation:** Retail and Wholesale sub-segments with different PD/LGD behaviour
+1. **Segmentation:** Retail and Wholesale portfolios with sub-segments
 2. **Rule-Based Assignment:** PD/LGD/EAD by segment, risk band, collateral and exposure rules
 3. **Scenario Application:** Rule-based macro overlays to PD and LGD - unemployment, GDP, house prices, interest rates
-4. **ECL Projection:** Baseline vs Stress ECL by segment
-5. **Validation:** Range checks, segment totals, movement explanation, SAS vs Python reconciliation
+4. **ECL Projection:** Baseline vs Stress ECL
+5. **Validation:** Range checks, portfolio totals, movement explanation, SAS vs Python reconciliation
 
 Framework alignment: UK PRA Bank Capital Stress Test (BCST), group internal stress testing, IFRS 9 ECL, Basel credit risk principles.
 
