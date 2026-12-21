@@ -74,7 +74,8 @@ Python results shown. SAS implementation reconciles within 0.25% across all scen
 4. **ECL Projection:** Baseline vs Stress ECL
 5. **Validation:** Range checks, portfolio totals, movement explanation, SAS vs Python reconciliation
 
-Framework alignment: UK PRA Bank Capital Stress Test (BCST), group internal stress testing, IFRS 9 ECL, Basel credit risk principles.
+Framework reference: UK PRA Bank Capital Stress Test (BCST) concepts, group internal stress testing concepts, IFRS 9 ECL and Basel credit risk principles. 
+Synthetic portfolio for learning and portfolio demonstration, not a regulatory submission.
 
 ## Repository Structure
 
