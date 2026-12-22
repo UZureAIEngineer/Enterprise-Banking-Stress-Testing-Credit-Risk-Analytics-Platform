@@ -8,9 +8,7 @@
 
 The platform explores how a consistent banking credit-risk workflow can be implemented, verified and compared across established and modern data technologies. The central enterprise scenario uses a **synthetic 200,000-record Retail and Wholesale loan portfolio**, with related smaller traditional portfolio assets retained where available.
 
-The current completed approach is **rule-based analytics** which includes Data validation, Portfolio segmentation, Credit-risk calculations, Scenario assumptions, Stress-testing outputs, Reporting and reconciliation. 
-
-Future development approach:  **Statistical modelling**
+The current emphasis is **rule-based analytics**: data validation, portfolio segmentation, credit-risk calculations, scenario assumptions, stress-testing outputs, reporting and reconciliation. Statistical modelling is a **separate future/ongoing development track** and must not be confused with the rule-based calculations already implemented.
 
 ### Business questions
 
@@ -26,19 +24,14 @@ The current top-level development structure uses the following folders under [`E
 
 | Track | Focus | Evidence-based status / next action |
 | --- | --- | --- |
-| [V1 - SAS Foundation](Enterprise_Platform_Roadmap/V1_SAS_Foundation/) | SAS-based traditional and enterprise banking analytics foundations | 
-
-| [V2 - SQL / PostgreSQL](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/) | SQL table, 200K load validation, data quality and rule-based SAS/Python parity | 
-**Modules 01-03 verified and published. Modules 04-10 planned.** |
-
-| [V3 - Python Migration](Enterprise_Platform_Roadmap/V3_Python_Migration/) | Python implementation and SAS-to-Python modernization |
-
-| [V4 - AI Risk Insights](Enterprise_Platform_Roadmap/V4_AI_Risk_Insights/) | AI-assisted banking risk insights | 
-
-| [V5 - Statistical Risk Modelling](Enterprise_Platform_Roadmap/V5_Statistical_Risk_Modelling/) | Enterprise portfolio analytics and separate statistical-modelling development | **Do not interpret rule-based PD/LGD/EAD or stress calculations as fitted statistical models.** |
-
+| [V1 - SAS Foundation](Enterprise_Platform_Roadmap/V1_SAS_Foundation/) | SAS-based traditional and enterprise banking analytics foundations | Existing assets preserved; verify module-level evidence in the V1 README before making completion claims. |
+| [V2 - SQL / PostgreSQL](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/) | SQL table, 200K load validation, data quality and rule-based SAS/Python parity | **Modules 01-03 verified and published. Modules 04-10 planned.** |
+| [V3 - Python Migration](Enterprise_Platform_Roadmap/V3_Python_Migration/) | Python implementation and SAS-to-Python modernization | Existing work preserved; verify actual completed modules and output parity in the V3 README. |
+| [V4 - AI Risk Insights](Enterprise_Platform_Roadmap/V4_AI_Risk_Insights/) | AI-assisted banking risk insights | Existing work/assets present; scope and evidence to be checked in the V4 README. |
+| [V5 - Statistical Risk Modelling](Enterprise_Platform_Roadmap/V5_Statistical_Risk_Modelling/) | Enterprise portfolio analytics and separate statistical-modelling development | **Do not interpret rule-based PD/LGD/EAD or stress calculations as fitted statistical models.** Confirm individual model implementations before claiming statistical completion. |
 | [V6 - Azure AI & Fabric](Enterprise_Platform_Roadmap/V6_Azure_AI_Fabric/) | Planned cloud, AI and Fabric modernization | **Not started / planned** based on the latest project status supplied. |
 
+**Naming note:** The repository has evolved through several folder/version conventions. The links above follow the currently observed folder names. Historical notes may use different version numbers; the actual tracked directory and module evidence take precedence.
 
 ## 3. Data and technical foundation
 
