@@ -55,7 +55,6 @@ V3_Python_Migration/
 └── README.md
 ```
 
-Individual Python script filenames and any notebooks inside these folders are **not specified by the screenshot**; they should be taken from each directory's actual inventory rather than assumed.
 
 ## 4. Python module catalogue
 
