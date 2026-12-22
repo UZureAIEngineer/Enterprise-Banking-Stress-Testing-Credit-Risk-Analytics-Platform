@@ -31,7 +31,7 @@ The current top-level development structure uses the following folders under [`E
 | [V5 - Statistical Risk Modelling](Enterprise_Platform_Roadmap/V5_Statistical_Risk_Modelling/) | Enterprise portfolio analytics and separate statistical-modelling development | **Do not interpret rule-based PD/LGD/EAD or stress calculations as fitted statistical models.** Confirm individual model implementations before claiming statistical completion. |
 | [V6 - Azure AI & Fabric](Enterprise_Platform_Roadmap/V6_Azure_AI_Fabric/) | Planned cloud, AI and Fabric modernization | **Not started / planned** based on the latest project status supplied. |
 
-**Naming note:** The repository has evolved through several folder/version conventions. The links above follow the currently observed folder names. Historical notes may use different version numbers; the actual tracked directory and module evidence take precedence.
+
 
 ## 3. Data and technical foundation
 
