@@ -24,11 +24,11 @@ The current top-level development structure uses the following folders under [`E
 
 | Track | Focus | Evidence-based status / next action |
 | --- | --- | --- |
-| [V1 - SAS Foundation](Enterprise_Platform_Roadmap/V1_SAS_Foundation/) | SAS-based traditional and enterprise banking analytics foundations | Existing assets preserved; verify module-level evidence in the V1 README before making completion claims. |
-| [V2 - SQL / PostgreSQL](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/) | SQL table, 200K load validation, data quality and rule-based SAS/Python parity | **Modules 01-03 verified and published. Modules 04-10 planned.** |
-| [V3 - Python Migration](Enterprise_Platform_Roadmap/V3_Python_Migration/) | Python implementation and SAS-to-Python modernization | Existing work preserved; verify actual completed modules and output parity in the V3 README. |
+| [V1 - SAS Foundation](Enterprise_Platform_Roadmap/V1_SAS_Foundation/) | SAS-based traditional banking analytics foundation | Traditional 10K Portfolio working scripts available and rest artifacts were lost during GitHub Cleanup activity due to space issue|
+| [V2 - SQL / PostgreSQL](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/) | Enterprise portfolio analytics using PostgreSQL and DuckDB tech stacks | SQL table, 200K load validation, data quality and rule-based SAS/Python parity | **Modules 01-03 verified and published. Modules 04-10 planned.** | DuckDB/ELT
+| [V3 - Python Migration](Enterprise_Platform_Roadmap/V3_Python_Migration/) | Python implementation and SAS-to-Python modernization | Traditional 10K Portfolio working scripts available and rest artifacts were lost during GitHub Cleanup activity due to space issue |
 | [V4 - AI Risk Insights](Enterprise_Platform_Roadmap/V4_AI_Risk_Insights/) | AI-assisted banking risk insights | Existing work/assets present; scope and evidence to be checked in the V4 README. |
-| [V5 - Statistical Risk Modelling](Enterprise_Platform_Roadmap/V5_Statistical_Risk_Modelling/) | Enterprise portfolio analytics and separate statistical-modelling development | **Do not interpret rule-based PD/LGD/EAD or stress calculations as fitted statistical models.** Confirm individual model implementations before claiming statistical completion. |
+| [V5 - Statistical Risk Modelling](Enterprise_Platform_Roadmap/V5_Statistical_Risk_Modelling/) | Enterprise portfolio analytics and separate statistical-modelling development |  |
 | [V6 - Azure AI & Fabric](Enterprise_Platform_Roadmap/V6_Azure_AI_Fabric/) | Planned cloud, AI and Fabric modernization | **Not started / planned** based on the latest project status supplied. |
 
 
