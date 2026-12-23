@@ -32,7 +32,7 @@ The current top-level development structure uses the following folders under [`E
 | [V6 - Azure AI & Fabric](Enterprise_Platform_Roadmap/V6_Azure_AI_Fabric/) | Planned cloud, AI and Fabric modernization | **Not started / planned** based on the latest project status supplied. |
 
 
-**Latest preservation artifacts added 23 Dec 2026** in `[STRIPPED 65 bytes]`:
+**Latest preservation artifacts added 23 Dec 2026** :
 - `11_Metadata_Audit_10K.sas` - read-only SAS metadata audit script
 - `Metadata_Audit_20261223.html` - HTML audit output
 - `Metadata_Audit_20261223.pdf` - PDF audit output
