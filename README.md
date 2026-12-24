@@ -1,147 +1,119 @@
 # Enterprise Banking Stress Testing & Credit Risk Analytics Platform
 
-**A self-directed, synthetic-data portfolio for banking risk analytics, rule-based stress testing, SAS-to-Python modernization, PostgreSQL implementation and reproducible technical evidence.**
+10K Traditional | 200K Retail + Wholesale Rule-Based PD/LGD/EAD, IFRS 9 Stress Testing | 1M Statistical Planned | SAS + Python + PostgreSQL
 
-> **Portfolio integrity:** This repository is an independent professional-development project. It does not contain real bank/customer data, represent a client deployment, or demonstrate regulatory certification. Module and technology statuses below distinguish verified work from plans and historical experiments.
+**Author:** Umesh Zure | Senior Data & Analytics Professional  
+**Domain:** Retail & Wholesale Credit Risk, Banking Stress Testing, IFRS 9 ECL  
+**Frameworks:** UK PRA Bank Capital Stress Test, Basel Credit Risk Principles, IFRS 9
 
 ## 1. Executive overview
 
-The platform explores how a consistent banking credit-risk workflow can be implemented, verified and compared across established and modern data technologies. The central enterprise scenario uses a **synthetic 200,000-record Retail and Wholesale loan portfolio**, with related smaller traditional portfolio assets retained where available.
+This repository documents the evolution of a banking stress testing portfolio from a traditional 10K proof-of-logic build, to a 200K enterprise rule-based build with SAS, Python and PostgreSQL parity, to a planned 1M statistical model based build.
 
-The current emphasis is **rule-based analytics**: data validation, portfolio segmentation, credit-risk calculations, scenario assumptions, stress-testing outputs, reporting and reconciliation. Statistical modelling is a **separate future/ongoing development track** and must not be confused with the rule-based calculations already implemented.
+The current verified enterprise portfolio contains **200,000 synthetic loans: 100,000 Retail + 100,000 Wholesale**. Modules 01-03 are verified in SAS, Python and PostgreSQL. Modules 04-10 are implemented and verified in SAS and Python, with PostgreSQL migration in progress.
 
-### Business questions
+All data is synthetically generated. No real customer data is used.
 
-- How is the portfolio distributed across Retail/Wholesale, products, regions and credit-quality segments?
-- How do predefined credit-risk rules produce PD, LGD, EAD, illustrative expected-loss and stress-testing measures?
-- Can SAS, Python and PostgreSQL implement **the same business rules on the same input data** and produce reconcilable results?
-- How can validation, execution timing, logging, report generation and GitHub evidence make the workflow reviewable?
-- Which areas remain to be implemented, reconciled or benchmarked?
+### Portfolio evolution: 10K to 200K to 1M
 
-## 2. Repository navigation
+| Stage | Portfolio | Status | Technique | Evidence |
+|---|---|---|---|---|
+| Traditional 10K | 10,000 loans, Retail + Wholesale | Preserved Oct 2026 | Rule-based PD/LGD/EAD, SAS 01-10 with 02 accommodating 03, Python 01-10 with 03 separate, Power BI V1 | `Banking_Stress_Testing_Framework/Input`, `PowerBI_Data`, Phase I-III SAS screenshots, Python 01-10 screenshots |
+| Enterprise 200K | 200,000 loans, 100K Retail + 100K Wholesale | Implemented, V2 Modules 01-03 verified | Rule-based SAS to Python to PostgreSQL parity, same rules, same input, reconciliation | `Enterprise_Platform_Roadmap`, PostgreSQL `stress_testing.enterprise_portfolio_200k`, 20 columns, SQL/PDF evidence |
+| Statistical 1M | 1,000,000 loans, 3M scenario rows planned | Planned, V5 Statistical Risk Modelling track | Statistical PD logistic regression, LGD two-part beta/Tobit, EAD/CCF regression, rating migration matrix, macro satellite model, train/test validation, AUC/Gini/KS, calibration | Planned: coefficients, calibration curves, true vs estimated comparison, rule-based vs statistical ECL benchmark, HTML/PDF/log evidence per module |
 
-The current top-level development structure uses the following folders under [`Enterprise_Platform_Roadmap/`](Enterprise_Platform_Roadmap/). Follow each track's README for detailed scripts, evidence and up-to-date module status.
+Rule-based modelling assigns PD/LGD by expert bucket, for example DPD bucket to fixed PD. Statistical modelling estimates PD/LGD/EAD from data with fitted coefficients, so each customer receives an individual estimate. The 10K and 200K builds prove ECL logic and cross-platform parity with rule-based calculations. The 1M build is the separate statistical track and must not be read as already implemented.
 
-| Track | Focus | Evidence-based status / next action |
-| --- | --- | --- |
-| [V1 - SAS Foundation](Enterprise_Platform_Roadmap/V1_SAS_Foundation/) | SAS-based traditional banking analytics foundation | Traditional 10K Portfolio working scripts available and rest artifacts were lost during GitHub Cleanup activity due to space issue|
-| [V2 - SQL / PostgreSQL](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/) | Enterprise portfolio analytics using PostgreSQL and DuckDB tech stacks | SQL table, 200K load validation, data quality and rule-based SAS/Python parity | **Modules 01-03 verified and published. Modules 04-10 planned.** | DuckDB/ELT
-| [V3 - Python Migration](Enterprise_Platform_Roadmap/V3_Python_Migration/) | Python implementation and SAS-to-Python modernization | Traditional 10K Portfolio working scripts available and rest artifacts were lost during GitHub Cleanup activity due to space issue |
-| [V4 - AI Risk Insights](Enterprise_Platform_Roadmap/V4_AI_Risk_Insights/) | AI-assisted banking risk insights | Existing work/assets present; scope and evidence to be checked in the V4 README. |
-| [V5 - Statistical Risk Modelling](Enterprise_Platform_Roadmap/V5_Statistical_Risk_Modelling/) | Enterprise portfolio analytics and separate statistical-modelling development |  |
-| [V6 - Azure AI & Fabric](Enterprise_Platform_Roadmap/V6_Azure_AI_Fabric/) | Planned cloud, AI and Fabric modernization | **Not started / planned** based on the latest project status supplied. |
-
-
-**Latest preservation artifacts added 23 Dec 2026** :
+Latest preservation artifacts added 23 Dec 2026 in `[STRIPPED 65 bytes]`:
 - `11_Metadata_Audit_10K.sas` - read-only SAS metadata audit script
 - `Metadata_Audit_20261223.html` - HTML audit output
 - `Metadata_Audit_20261223.pdf` - PDF audit output
 
-These audit artifacts document original Oct 2026 SAS dataset/script timestamps for the traditional 10K portfolio. Original scripts/datasets were not regenerated.
+These audit artifacts document original Oct 2026 SAS dataset/script timestamps for the traditional 10K portfolio, including 10K expanded to 30K scenario rows. Original scripts/datasets were not regenerated. Phase IV-X SAS log/result screenshots lost during Oct/Nov cleanup are documented as lost, not recreated.
+
+## 2. Repository navigation
+
+The repository has two top-level structures: `Banking_Stress_Testing_Framework/` for preserved traditional 10K, and `Enterprise_Platform_Roadmap/` for enterprise 200K and planned statistical 1M tracks. Follow each track README for detailed scripts, evidence and up-to-date module status.
+
+| Track | Purpose | Platform | Status |
+|---|---|---|---|
+| V1 - Traditional SAS Framework | Traditional 10K Portfolio | SAS | Traditional 10K scripts, Input data, PowerBI_Data and Phase I-III SAS screenshots preserved in `Banking_Stress_Testing_Framework/`; Phase IV-X SAS screenshots lost, documented with metadata audit evidence, not regenerated |
+| V2 - Enterprise PostgreSQL Platform | Enterprise 200K Portfolio | PostgreSQL | Modules 01-03 implemented and verified, `enterprise_portfolio_200k` loaded and validated, Modules 04-10 migration in progress |
+| V3 - Python Analytics Platform | Traditional 10K Portfolio | Python | Traditional 10K Python notebooks/scripts and 01-10 Python screenshots preserved in `Banking_Stress_Testing_Framework/Input/`; Python execution evidence 13 Oct 2026, 03 separate in Python unlike SAS 02 accommodating 03 |
+| V4 - AI & Agentic Risk Intelligence | RAG, Agents, LLM explainability for risk | Python, Ollama, RAG | Planned / in development |
+| V5 - Statistical Risk Modelling | Statistical PD/LGD/EAD, 1M portfolio | Python, SAS, PostgreSQL | Planned, 1M statistical model based framework, logistic PD, beta/Tobit LGD, CCF EAD, migration matrix, macro satellite model |
+| V6 - Power BI Executive Reporting | Executive dashboards, ECL reporting | Power BI | V1 dashboard preserved in `Banking_Stress_Testing_Framework/PowerBI_Data`, enterprise dashboard in progress |
 
 ## 3. Data and technical foundation
 
+- **Traditional 10K:** 10,000 synthetic loans, `portfolio_sample_10000.csv`, 9 Oct 2026, SAS datasets 11 Oct 2026, Python execution 13 Oct 2026
+- **Enterprise 200K:** 200,000 synthetic loans, 100K Retail + 100K Wholesale, PostgreSQL table `stress_testing.enterprise_portfolio_200k`, 20 columns
+- **Statistical 1M planned:** 1,000,000 synthetic loans, generated in 10 x 100K chunks with fixed seed, expanded to 3,000,000 scenario rows across Baseline, Mild and Severe scenarios
+- **Currency:** GBP for banking stress testing portfolio
+- **Scenarios:** Baseline, Mild, Severe, linked to GDP, unemployment, house price index and interest rates
+- **ECL formula:** `ECL = PD x LGD x EAD`, with IFRS 9 Stage 1, Stage 2 and Stage 3 classification
+- **Platforms:** SAS OnDemand, Python, PostgreSQL, Power BI, Databricks, Google Colab, Ollama local LLM for V4
 
-### Enterprise synthetic portfolio
+## 4. Modules 01-10
 
-- **Scale:** 200,000 loan records.
-- **Portfolio split:** 100,000 Retail and 100,000 Wholesale records in the verified PostgreSQL load.
-- **PostgreSQL target:** Database `banking_stress_testing`; relation `stress_testing.enterprise_portfolio_200k`.
-- **Confirmed target structure:** 20 columns; 200,000 distinct loan IDs; zero null loan IDs.
-- **Example dimensions:** customer/loan identifiers, product, region, credit score, income, loan amount, outstanding balance, LTV, DTI, delinquency, GDP/unemployment/interest variables, PD, LGD, EAD and observed default.
+| Module | Name | SAS | Python | PostgreSQL |
+|---|---|---|---|---|
+| 01 | Data Generation / Ingestion | Verified | Verified | Verified 200K |
+| 02 | Data Preparation, includes 03 in SAS | Verified | Verified | Verified 200K |
+| 03 | Risk Segmentation | Inside SAS 02 | Verified separate | Verified 200K |
+| 04 | Scenario Creation | Verified | Verified | In progress |
+| 05 | Scenario Application | Verified | Verified | In progress |
+| 06 | PD Stress | Verified | Verified | In progress |
+| 07 | LGD Stress | Verified | Verified | In progress |
+| 08 | ECL Calculation | Verified | Verified | In progress |
+| 09 | Reporting | Verified | Verified | In progress |
+| 10 | Export for Power BI | Verified | Verified | In progress |
+| 11 | Metadata Audit, Dec 2026 | Verified 10K audit | Planned | Planned |
 
-The portfolio is **synthetic**. The currently published counts and structure checks are not a claim of full row-by-row equality between every SAS, Python, CSV and PostgreSQL artifact.
+## 5. Rule-based vs statistical modelling
 
-### Technology roles
+**Rule-based, 10K and 200K:** PD assigned by DPD bucket, LGD assigned by LTV/collateral bucket, EAD as outstanding balance. Transparent, fast, suitable for stress reporting and cross-platform parity proof. No fitted coefficients, no AUC/calibration.
 
-- **SAS:** Traditional and enterprise analytics scripts, rule-based calculations and reference outputs.
-- **Python:** Migration and equivalent analytics implementations, automated checks and evidence.
-- **PostgreSQL / SQL:** Relational implementation, data-quality assertions, segmentation and future cross-platform reconciliation.
-- **PowerShell:** Automated PostgreSQL execution, logging, timings and PDF evidence.
-- **Power BI and AI tracks:** Reporting and risk-insight exploration where individual assets substantiate their status.
-- **Azure/Fabric:** Future track; do not present as implemented.
+**Statistical, 1M planned V5:** PD estimated by logistic regression, LGD by two-part beta/Tobit regression, EAD by CCF regression, rating migration by Markov transition matrix, macro stress by satellite model linking GDP/unemployment/HPI to PD. Train/test split, AUC/Gini/KS, calibration by decile, true generation coefficients vs estimated coefficients, and rule-based vs statistical ECL benchmark will be documented.
 
-## 4. V2 PostgreSQL: verified implementation
+## 6. Evidence standard
 
-**V2 is the most recently verified implementation track in this repository.** It uses the same synthetic 200K banking portfolio and is deliberately rule-based.
+Original Oct 2026 evidence is preserved with original timestamps and is not regenerated. Missing Phase IV-X SAS screenshots are documented as lost.
 
-| Module | Objective | Confirmed result |
-| --- | --- | --- |
-| 01 - Enterprise Portfolio Table Creation | Create and inspect PostgreSQL table structure, columns, constraints and indexes | **SQL / PDF / Overall PASS** |
-| 02 - Enterprise Portfolio 200K Load Verification | Validate row totals, portfolio split, loan ID integrity and 20-column structure | **200K records; 100K Retail + 100K Wholesale; SQL / PDF / Overall PASS** |
-| 03 - Enterprise Portfolio Data Quality Validation | Check identifiers, missing values, ranges, financial consistency and explicit SQL acceptance | **200K records; SQL / PDF / Overall PASS** |
+All future modules, including 1M statistical modules, will auto-capture:
+- run_id, module name, portfolio size, seed
+- start timestamp, end timestamp, duration, timezone
+- input row count, output row count, column count, status
+- dedicated HTML, PDF and log output per run with timestamped filenames
+- no overwrite of previous evidence, historical sequence 10K to 200K to 1M preserved
 
-Module 03 automated verification was recorded on **18 December 2026**, with **10.092 seconds** elapsed and timestamped log/PDF evidence. The corresponding SQL script, PowerShell runner and screenshot are published under the V2 folders.
+## 7. Repository structure
 
-**Next planned V2 modules:**
+```text
+Banking_Stress_Testing_Framework/
+  Input/
+    portfolio_sample_10000.csv
+    SAS_Scripts/              01,02,04-10, no 03, 02 accommodates 03
+    Google Colab Scripts/     Python 01-10, 03 separate
+    SAS Screenshots/          Phase I-III preserved
+    Python Screenshots/       01-10 preserved
+  PowerBI_Data/               V1 dashboard, screenshots, ECL summary CSVs
+  10K_Preservation_Audit_20261223/
+    11_Metadata_Audit_10K.sas
+    Metadata_Audit_20261223.html
+    Metadata_Audit_20261223.pdf
+  README.md
 
-| Module | Planned scope |
-| --- | --- |
-| 04 | Portfolio Segmentation & Risk Profiling |
-| 05 | Credit Risk Metrics & Expected Loss |
-| 06 | Stress Scenario Framework |
-| 07 | Stress Testing & Impact Analysis |
-| 08 | SQL Risk Reporting & Analytics Views |
-| 09 | PostgreSQL Performance & Optimization |
-| 10 | SAS-Python-PostgreSQL Rule-Based Reconciliation & V2 Release |
+[STRIPPED 213 bytes]
 
-For the detailed acceptance gates and dependencies, see the [V2 implementation roadmap](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/V2_SQL_PostgreSQL_Roadmap.md). For verified execution details, see the [V2 README](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/README.md) and its [Documentation index](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/Documentation/README.md).
+README.md
+README-10K-SAS-Preservation-Timeline.md
+.gitignore
+.gitattributes
+```
 
-## 5. Cross-platform comparison strategy
+## 8. Author
 
-**Current methodology: rule-based SAS ↔ Python ↔ PostgreSQL.** PostgreSQL should translate existing SAS/Python rules, **not** independently invent risk thresholds or statistical models.
-
-The comparison requires:
-
-1. **Same source snapshot:** Record counts, loan keys, segment labels and input values must match.
-2. **Same rules:** Filters, risk bands, scenario assumptions, CASE/IF precedence and NULL/missing handling must be aligned.
-3. **Same output grain:** Loan-level results, segment summaries and scenario aggregates must be compared at equivalent levels.
-4. **Same numeric policy:** Agree on types, intermediate/final rounding and any justified comparison tolerance.
-5. **Reconciliation evidence:** Record matching counts, differences, unresolved exceptions and reproducible outputs.
-6. **Independent verification:** Do not claim parity until actual SAS, Python and PostgreSQL artifacts have been compared.
-
-**Statistical phase is deferred:** Regression, fitted PD/LGD models, calibration, statistical diagnostics and model validation will be considered in PostgreSQL only after the corresponding SAS and Python statistical implementations are completed and verified. Rule-based PD/LGD/EAD/ECL calculations are not, by themselves, evidence of statistical model fitting.
-
-## 6. Verification, reproducibility and evidence
-
-Completed modules are expected to have:
-
-- Clearly named SQL/SAS/Python source and dependencies.
-- Explicit data-quality and acceptance checks with meaningful failure behavior.
-- Start/end timestamps and readable elapsed duration.
-- Raw execution logs, curated Results PDFs and genuine execution screenshots.
-- README documentation distinguishing verified results from planned work.
-- Focused Git commits and a synchronized remote branch.
-
-**V2 evidence layout:** [`Queries/`](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/Queries/), [`Scripts/`](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/Scripts/), [`Logs/`](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/Logs/), [`Results/`](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/Results/), [`Screenshots/`](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/Screenshots/) and [`Documentation/`](Enterprise_Platform_Roadmap/V2_SQL_PostgreSQL/Documentation/).
-
-**Operational safety:** The V2 Module 02 full-refresh load script uses `TRUNCATE`. Routine validation should use its separate non-destructive verification SQL instead. Do not publish credentials, backup copies, failed-run reports or unrelated local files as successful evidence.
-
-## 7. Current development priorities
-
-1. **Repository housekeeping:** Review the top-level and version-level READMEs against actual tracked files, and correct outdated methodology/status claims.
-2. **V2 Module 04:** Inspect the existing SAS/Python rule-based segmentation code and outputs before implementing equivalent PostgreSQL logic.
-3. **V2 Modules 05-10:** Progress sequentially using the documented roadmap, explicit acceptance checks and cross-platform comparison evidence.
-4. **Statistical modelling:** Complete and validate the SAS/Python statistical track separately before planning PostgreSQL statistical parity.
-5. **Azure/Fabric:** Remain clearly marked as future work until implementation evidence exists.
-
-## 8. Key skills demonstrated
-
-The repository contains work or planned tracks relevant to:
-
-- Credit Risk Analytics and Stress Testing
-- Retail Credit Portfolio Analytics and Segmentation
-- SAS Development and SAS-to-Python Migration
-- Python Analytics and Automation
-- PostgreSQL / SQL Validation and Reporting
-- Rule-Based PD, LGD, EAD and Illustrative Expected-Loss Calculations
-- Scenario Analysis and Risk Reporting
-- Data Validation, Reconciliation and Audit Evidence
-- Execution Logging, PDF Reporting and Git/GitHub Version Control
-- Power BI Reporting and AI Risk-Insight Exploration (subject to track-specific evidence)
-
----
-
-**Maintainer:** Umesh Zure (`UZureAIEngineer`)  
-**Portfolio type:** Independent professional development and technical demonstration  
-**Documentation status:** Repository-wide README audit in progress; V2 Modules 01-03 verified and published.
+Umesh Zure  
+Senior Data & Analytics Professional  
+Retail & Wholesale Credit Risk | Banking Stress Testing | IFRS 9 ECL | SAS, Python, PostgreSQL, Power BI
