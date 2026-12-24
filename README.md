@@ -24,7 +24,7 @@ All data is synthetically generated. No real customer data is used.
 
 Rule-based modelling assigns PD/LGD by expert bucket, for example DPD bucket to fixed PD. Statistical modelling estimates PD/LGD/EAD from data with fitted coefficients, so each customer receives an individual estimate. The 10K and 200K builds prove ECL logic and cross-platform parity with rule-based calculations. The 1M build is the separate statistical track and must not be read as already implemented.
 
-Latest preservation artifacts added 23 Dec 2026 in `[STRIPPED 65 bytes]`:
+Latest preservation artifacts added 23 Dec 2026 in :
 - `11_Metadata_Audit_10K.sas` - read-only SAS metadata audit script
 - `Metadata_Audit_20261223.html` - HTML audit output
 - `Metadata_Audit_20261223.pdf` - PDF audit output
@@ -104,7 +104,7 @@ Banking_Stress_Testing_Framework/
     Metadata_Audit_20261223.pdf
   README.md
 
-[STRIPPED 213 bytes]
+
 
 README.md
 README-10K-SAS-Preservation-Timeline.md
